@@ -99,6 +99,12 @@ public abstract class Charm
 	/// </summary>
 	protected bool WearsPerSecond { get; set; }
 
+	/// <summary>
+	/// Set in the constructor when <c>WearPercent</c> means something else than a share of the valuable's original value (for
+	/// example a share of what the power produced): this text becomes the description of the setting in the config file.
+	/// </summary>
+	protected string? WearDescription { get; set; }
+
 	public string DisplayName { get; }
 
 	public IReadOnlyList<string> ValuablePrefabNames { get; }
@@ -307,11 +313,14 @@ public abstract class Charm
 	{
 		string section = "Charm." + Id;
 		enabledEntry = config.Bind(section, "Enabled", true, "Turn this charm on or off. The host's choice applies to everyone.");
+		string wearText = WearDescription ?? (WearsPerSecond
+			? "How much of the valuable's original value is worn away each second the power is working, in percent (0 to 100)."
+			: "How much of the valuable's original value each use wears away, in percent (0 to 100).");
 		wearEntry = config.Bind(
 			section,
 			"WearPercent",
 			Mathf.Clamp(DefaultWearPercent, 0f, MaxWearPercent),
-			new ConfigDescription(WearsPerSecond ? "How much of the valuable's original value is worn away each second the power is working, in percent (0 to 100). The host's choice applies to everyone." : "How much of the valuable's original value each use wears away, in percent (0 to 100). The host's choice applies to everyone.", new AcceptableValueRange<float>(0f, MaxWearPercent)));
+			new ConfigDescription(wearText + " The host's choice applies to everyone.", new AcceptableValueRange<float>(0f, MaxWearPercent)));
 		if (DefaultCooldownSeconds.HasValue)
 		{
 			cooldownEntry = config.Bind(

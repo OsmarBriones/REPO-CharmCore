@@ -16,6 +16,7 @@ It does not implement any power. Powers are local to the carrier (energy, damage
 
 - `Charm` (abstract): constructor takes id, display name, default wear percent, default cooldown (null for none) and prefab names. Members: `IsActive`, `IsReady`, `WearPercent`, `CooldownSeconds`, `CooldownRemaining`, `TryUse()`, `TryUse(float wear)`, `Wear(float)`, `AddSetting(...)`, `OnActivated`, `OnDeactivated`.
 - `CharmSetting`: a numeric setting with the host's value in force (`Value`).
+- `Charm.WearDescription` (set in the constructor): replaces the config description of `WearPercent` for a charm that gives it its own meaning.
 - `CharmsApi.Register(charm, config)`: binds `Charm.<Id>` config section (`Enabled`, `WearPercent`, `CooldownSeconds`, extras).
 
 ## Flow
