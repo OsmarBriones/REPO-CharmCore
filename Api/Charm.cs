@@ -110,7 +110,8 @@ public abstract class Charm
 
 	/// <summary>
 	/// A short sentence telling the player what the charm does, shown under its name while they hold its valuable; null (the
-	/// default) shows nothing. It is read again while the valuable is held, so build it from the settings in force.
+	/// default) shows nothing. It is read again while the valuable is held, so build it from the settings in force. The
+	/// game's control tags (for example <c>[interact]</c>) are replaced by the player's own binding.
 	/// </summary>
 	public virtual string? Description => null;
 

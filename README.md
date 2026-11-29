@@ -13,7 +13,7 @@ The engine behind the Charm mods. A small valuable in your pocket gives you a po
 ## Features
 
 - **Powers from your pockets:** every Charm mod ties one power to one valuable.
-- **What does it do?** Hold a charm's valuable and its name and a short description appear at the bottom of the screen. Not every Charm mod has a description yet.
+- **What does it do?** Hold a charm's valuable and its name and a short description appear at the bottom of the screen.
 - **Wear:** a power costs part of the valuable's original value each time it works, so you decide when it is worth using.
 - **Cooldown on the slot:** powers that need a pause show a dark veil that empties on the slot, with the seconds left.
 - **The host decides:** the host's settings apply to everyone, so nobody has an unfair edge.

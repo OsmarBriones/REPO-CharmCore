@@ -6,7 +6,7 @@
 - Runtime hygiene pass: network keys of the settings are built once (they were rebuilt on every read while a charm was active), the charm of a valuable is cached by instance id, and carrier lookups no longer allocate lists.
 
 ### Added
-- Held descriptions: a charm that overrides `Charm.Description` shows its name and that sentence at the bottom of the screen while the player holds its valuable. Local setting `General.ShowDescriptions` (on by default) turns it off.
+- Held descriptions: a charm that overrides `Charm.Description` shows its name and that sentence at the bottom of the screen while the player holds its valuable; control tags such as `[interact]` show the player's own binding. Local setting `General.ShowDescriptions` (on by default) turns it off.
 - `Charm.WearDescription`: a charm whose `WearPercent` means something else (a share of what its power produced) can describe it in its config file.
 - Charging charms: `Charm.EnableCharge`, `Charm.ChargeFraction`, `CharmsApi.ChargeOf` and `CharmsApi.ConsumeCharge`. The charge belongs to the valuable: it grows only while the valuable is in a pocket, is kept when it is taken out, continues for whoever stores it next, and is spent when the power is used; the slot shows the percentage charged. For powers tied to an event that could otherwise be used by pocketing the valuable at the last second.
 - `Charm.OnLevelEnded`: charms are told when a level ends (and when the next one starts) so they clear what they remember about it; the tracker also forgets its slots at the end of the level instead of at the start of the next one.

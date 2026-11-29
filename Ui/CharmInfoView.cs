@@ -46,8 +46,9 @@ internal sealed class CharmInfoView : MonoBehaviour
 		if (Time.unscaledTime >= refreshAt)
 		{
 			refreshAt = Time.unscaledTime + RefreshSeconds;
+			// A description may name a control with the game's tags (for example [interact]); the player sees their own binding.
 			text = ConfigurationController.CoreEnabled && charm.IsEnabled
-				? InfoText.Compose(charm.DisplayName, charm.SafeDescription())
+				? InfoText.Compose(charm.DisplayName, SemiFunc.InputDisplayReplaceTags(charm.SafeDescription() ?? string.Empty))
 				: string.Empty;
 		}
 

@@ -138,6 +138,7 @@ public class GameContractTests
 		RequireField("PhysGrabber", "grabbedPhysGrabObject");
 		RequireField("ItemInfoUI", "instance");
 		RequireMethod("ItemInfoUI", "ItemInfoText", 3);
+		RequireMethod("SemiFunc", "InputDisplayReplaceTags", 3);
 	}
 
 	// ---- Helpers ----

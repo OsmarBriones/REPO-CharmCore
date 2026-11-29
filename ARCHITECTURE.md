@@ -34,6 +34,7 @@ It does not implement any power. Powers are local to the carrier (energy, damage
 `Ui/CharmInfoView` (a component on the plugin object) tells the player what a charm does. Each frame it looks at the local player's `PhysGrabber`; while it holds a valuable whose charm returns a `Description`, it calls the game's `ItemInfoUI.instance.ItemInfoText(null, text)`, the text that names a held item and that `InfoTextTrigger` also uses for plain messages. The game fades it out about 0.1 s after the last call, so nothing has to be hidden or cleaned up.
 
 - `Domain/InfoText.Compose` builds one block: `DisplayName`, then the description at 80% size in white. The text is anchored at its bottom and grows upwards (300 wide, word wrapped, per the extracted HUD scene), so a wrapped description does not cover the inventory slots. The game's second line (`ItemInfoExtraUI`, used by the cart) is not used: it grows both ways and would overlap the name when wrapping.
+- The description goes through the game's `SemiFunc.InputDisplayReplaceTags`, so a charm writes `[interact]` and the player sees their own key or button.
 - The charm and the text are resolved when the held object changes, and the text is rebuilt every 0.5 s so host settings stay current.
 - Nothing is shown when `General.ShowDescriptions` (local) is off, when CharmCore or the charm is disabled, or when `Description` is null. An exception in `Description` is logged and hides the text.
 - It is entirely local: no network traffic and no patch.
