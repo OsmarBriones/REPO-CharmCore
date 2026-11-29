@@ -130,6 +130,16 @@ public class GameContractTests
 		RequireMethod("PhysGrabObject", "DestroyPhysGrabObject", 0);
 	}
 
+	[TestMethod]
+	public void HeldDescription_HasTheMembersItUses()
+	{
+		RequireField("PhysGrabber", "instance");
+		RequireField("PhysGrabber", "grabbed");
+		RequireField("PhysGrabber", "grabbedPhysGrabObject");
+		RequireField("ItemInfoUI", "instance");
+		RequireMethod("ItemInfoUI", "ItemInfoText", 3);
+	}
+
 	// ---- Helpers ----
 
 	private static void RequireMethod(string type, string method, int parameterCount)

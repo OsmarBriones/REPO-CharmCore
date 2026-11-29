@@ -11,6 +11,10 @@ namespace CharmCore
 		private static ConfigFile? ConfigFile { get; set; }
 		private static ConfigEntry<bool>? Enabled { get; set; }
 		private static ConfigEntry<float>? WearMultiplierEntry { get; set; }
+		private static ConfigEntry<bool>? ShowDescriptionsEntry { get; set; }
+
+		/// <summary>Local choice: whether this player sees what a charm does while holding its valuable.</summary>
+		internal static bool ShowDescriptions => ShowDescriptionsEntry?.Value ?? true;
 
 		/// <summary>This machine's own setting, which the host publishes to the room.</summary>
 		internal static bool LocalCoreEnabled => Enabled?.Value ?? true;
@@ -32,6 +36,12 @@ namespace CharmCore
 				"WearMultiplier",
 				1f,
 				new ConfigDescription("Scales how fast every charm wears its valuable down: 0.5 halves it, 2 doubles it. The host's choice applies to everyone.", new AcceptableValueRange<float>(0.1f, 10f)));
+
+			ShowDescriptionsEntry = ConfigFile.Bind(
+				"General",
+				"ShowDescriptions",
+				true,
+				"Show the name of a charm and what it does while you hold its valuable. Local setting: it only changes your own screen.");
 
 			ConfigFile.SettingChanged += (_, _) => HostSettings.Publish();
 			ConfigFile.Save();

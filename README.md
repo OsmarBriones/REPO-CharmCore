@@ -13,6 +13,7 @@ The engine behind the Charm mods. A small valuable in your pocket gives you a po
 ## Features
 
 - **Powers from your pockets:** every Charm mod ties one power to one valuable.
+- **What does it do?** Hold a charm's valuable and its name and a short description appear at the bottom of the screen. Not every Charm mod has a description yet.
 - **Wear:** a power costs part of the valuable's original value each time it works, so you decide when it is worth using.
 - **Cooldown on the slot:** powers that need a pause show a dark veil that empties on the slot, with the seconds left.
 - **The host decides:** the host's settings apply to everyone, so nobody has an unfair edge.
@@ -33,6 +34,7 @@ All settings are in `com.osmar.CharmCore.cfg` inside `BepInEx/config`. Each Char
 
 - `Enabled` (default `true`): turn every charm on or off. The host's choice applies to everyone.
 - `WearMultiplier` (default `1`): scales how fast every charm wears its valuable down. `0.5` halves it, `2` doubles it. The host's choice applies to everyone.
+- `ShowDescriptions` (default `true`): show what a charm does while you hold its valuable. This one is your own choice and only changes your screen.
 
 Every Charm mod also has a `Debug` section with `DebugMode` (default `false`). For testing: when a level starts, that charm's valuable is placed on the floor in front of you, and extra log lines are written. `SpawnNow` (default `false`, needs `DebugMode`) places one more near you right away when you set it to `true` while a level is running; it switches itself back off. Both only place the valuable if you are the host or playing alone.
 

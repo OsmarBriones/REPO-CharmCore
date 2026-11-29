@@ -1,5 +1,6 @@
 using BepInEx;
 using CharmCore.Net;
+using CharmCore.Ui;
 using HarmonyLib;
 using Pockets.Api;
 using UnityEngine;
@@ -32,6 +33,7 @@ namespace CharmCore
 
 			this.gameObject.AddComponent<CharmTracker>();
 			this.gameObject.AddComponent<CharmRoomEvents>();
+			this.gameObject.AddComponent<CharmInfoView>();
 
 			Harmony = new Harmony(Info.Metadata.GUID);
 			Harmony.PatchAll();

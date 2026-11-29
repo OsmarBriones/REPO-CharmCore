@@ -105,7 +105,27 @@ public abstract class Charm
 	/// </summary>
 	protected string? WearDescription { get; set; }
 
+	/// <summary>Name shown in the logs and, for a charm with a <see cref="Description"/>, on screen.</summary>
 	public string DisplayName { get; }
+
+	/// <summary>
+	/// A short sentence telling the player what the charm does, shown under its name while they hold its valuable; null (the
+	/// default) shows nothing. It is read again while the valuable is held, so build it from the settings in force.
+	/// </summary>
+	public virtual string? Description => null;
+
+	internal string? SafeDescription()
+	{
+		try
+		{
+			return Description;
+		}
+		catch (Exception exception)
+		{
+			CharmCorePlugin.Logger.LogError($"Charm '{Id}' threw building its description: {exception}");
+			return null;
+		}
+	}
 
 	public IReadOnlyList<string> ValuablePrefabNames { get; }
 

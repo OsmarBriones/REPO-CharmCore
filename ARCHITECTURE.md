@@ -8,6 +8,7 @@ CharmCore is layer 2 of the PocketCharms family (see `sandbox/PocketCharms_spec.
 - Tracks the **local player's** pockets through `PocketsApi.Stored` / `Removed` and switches the matching `Charm` on and off.
 - A wear engine: wearing a valuable down is requested by the carrier and applied by the master.
 - Cooldown timing and its display on the inventory slot.
+- The on-screen description of a charm while its valuable is held.
 - Host-authoritative settings.
 
 It does not implement any power. Powers are local to the carrier (energy, damage taken, speed), so each Charm mod reads game state itself and calls `Charm.TryUse()`.
@@ -17,6 +18,7 @@ It does not implement any power. Powers are local to the carrier (energy, damage
 - `Charm` (abstract): constructor takes id, display name, default wear percent, default cooldown (null for none) and prefab names. Members: `IsActive`, `IsReady`, `WearPercent`, `CooldownSeconds`, `CooldownRemaining`, `TryUse()`, `TryUse(float wear)`, `Wear(float)`, `AddSetting(...)`, `OnActivated`, `OnDeactivated`.
 - `CharmSetting`: a numeric setting with the host's value in force (`Value`).
 - `Charm.WearDescription` (set in the constructor): replaces the config description of `WearPercent` for a charm that gives it its own meaning.
+- `Charm.Description` (virtual, null by default): the sentence shown while the valuable is held (see Held description).
 - `CharmsApi.Register(charm, config)`: binds `Charm.<Id>` config section (`Enabled`, `WearPercent`, `CooldownSeconds`, extras).
 
 ## Flow
@@ -27,9 +29,18 @@ It does not implement any power. Powers are local to the carrier (energy, damage
 4. A destroyed valuable raises no pocket event, so `CharmTracker.Update` drops the charm when its valuable disappears.
 5. `CharmSlotView` (on each `InventorySpot`) draws the veil and seconds while `CharmTracker.TryGetCooldown` reports a running cooldown for that slot. The veil is placed right above the picture in the UI order (below Pockets' value label, so the value is never covered) and the seconds are small, at the top of the picture; the value stays at the bottom. The slot is tiny (about 60 pixels wide, and the screen cuts it off at the bottom, leaving about 40 pixels of height), so while a cooldown shows, `CharmSlotView` fits both texts to the VISIBLE part of the slot: it clips the slot's rectangle to the screen, `SlotLayout.Split` divides it into an upper box for the seconds and a lower box for the value (the boxes are tall and may overlap, because the digits fill only about half the height of a line; the centres are kept far enough apart that the digits never touch, which lets the auto-sized font be about 40% larger than with two separate half-height boxes), and each text is moved and sized into its box with auto-sizing (largest font that fits). The value label is Pockets' (found by its name `PocketValue`, a child of the slot's `noItem` parent); its original anchors, size, position and font settings are saved and restored when the cooldown ends. The layout is recomputed every frame while the cooldown shows, so a resolution change does not break it. The offsets are in `Domain/SlotLayout.cs`.
 
+## Held description
+
+`Ui/CharmInfoView` (a component on the plugin object) tells the player what a charm does. Each frame it looks at the local player's `PhysGrabber`; while it holds a valuable whose charm returns a `Description`, it calls the game's `ItemInfoUI.instance.ItemInfoText(null, text)`, the text that names a held item and that `InfoTextTrigger` also uses for plain messages. The game fades it out about 0.1 s after the last call, so nothing has to be hidden or cleaned up.
+
+- `Domain/InfoText.Compose` builds one block: `DisplayName`, then the description at 80% size in white. The text is anchored at its bottom and grows upwards (300 wide, word wrapped, per the extracted HUD scene), so a wrapped description does not cover the inventory slots. The game's second line (`ItemInfoExtraUI`, used by the cart) is not used: it grows both ways and would overlap the name when wrapping.
+- The charm and the text are resolved when the held object changes, and the text is rebuilt every 0.5 s so host settings stay current.
+- Nothing is shown when `General.ShowDescriptions` (local) is off, when CharmCore or the charm is disabled, or when `Description` is null. An exception in `Description` is logged and hides the text.
+- It is entirely local: no network traffic and no patch.
+
 ## Settings and the host
 
-`ConfigurationController` holds `Enabled` and `WearMultiplier`. Each charm adds `Enabled`, `WearPercent`, `CooldownSeconds` and its own `CharmSetting`s. The master publishes all of them as room custom properties (`HostSettings.Publish`) on level start, when a setting changes and when the master changes; clients read them on demand and alone a machine uses its own values.
+`ConfigurationController` holds `Enabled` and `WearMultiplier`. (It also holds `ShowDescriptions`, which is local and never published.) Each charm adds `Enabled`, `WearPercent`, `CooldownSeconds` and its own `CharmSetting`s. The master publishes all of them as room custom properties (`HostSettings.Publish`) on level start, when a setting changes and when the master changes; clients read them on demand and alone a machine uses its own values.
 
 ## Shared hooks and helpers for charm mods
 
@@ -52,7 +63,7 @@ A power tied to an event that can be waited for (an extraction point completing)
 Reviewed against `RepoKit/references/runtime-hygiene.md`:
 - **References:** the tracker's slot arrays, each charm's carried list, the charm-of-valuable cache and every charm's `OnLevelEnded` are cleared when a level ends (see below). Nothing static holds a game object after that. The slot view keeps references only to HUD objects, which live as long as the HUD.
 - **Allocations:** the network keys of a charm's settings (`Enabled`, `WearPercent`, `CooldownSeconds`, and each custom setting) are built once instead of on every `IsActive`, `WearPercent` or `Value` read (they were rebuilt as strings each call while a charm was active). `CharmsApi.CharmOf` caches which charm a valuable belongs to by instance id (the name lookup allocated strings), and `ForEachCarrier` / the host-request check use `FirstCarried`, which allocates only Pockets' small copy of the slots (no lists, no `ToArray`).
-- **Work frequency:** the level check runs twice a second, the spawn switches once a second, and the slot view recomputes text and layout only when its inputs changed.
+- **Work frequency:** the level check runs twice a second, the spawn switches once a second, and the slot view recomputes text and layout only when its inputs changed. The held description allocates its text at most twice a second and only while a charm's valuable is held.
 - **Known remaining allocation:** `CharmsApi.CarriedBy` (public) still builds a list per call; hot paths should prefer `ForEachCarrier`.
 
 ## Cleanup when a level ends
@@ -83,4 +94,4 @@ Each charm gets a local `Debug.DebugMode` setting (off by default) in its own co
 
 ## Tests
 
-`CharmCore.Tests`: Tier 1 for `WearMath` and `CooldownTimer`; Tier 2 reflection checks of the game members used (`dotnet test`).
+`CharmCore.Tests`: Tier 1 for the `Domain` classes (such as `WearMath`, `CooldownTimer` and `InfoText`); Tier 2 reflection checks of the game members used (`dotnet test`).
