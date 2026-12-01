@@ -8,10 +8,9 @@ for .NET Framework 4.8.
 
 - This repository must remain usable after a normal clone. Do not require its
   parent workspace for normal builds or documentation.
-- Build with `dotnet build CharmCore.csproj`. The post-build deployment
-  target is conditioned to skip execution when `AssemblyName` is `CharmCore`
-  to prevent deploying the template into game installations; mods scaffolded from
-  the template will deploy to Steam and r2modman Debug profile normally.
+- Build with `dotnet build CharmCore.csproj`. It compiles against the Release build of
+  the sibling `../REPO-Pockets`, and the post-build step copies the DLL to the
+  Steam plugins folder and, when it exists, the r2modman `Debug` profile.
 - Configuration and paths:
   - Game paths and target framework are configured in `Directory.Build.props`.
   - Override the default Steam path if needed with the `REPO_GAME_DIR` environment variable.

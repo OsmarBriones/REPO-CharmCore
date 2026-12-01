@@ -5,6 +5,6 @@
     "description":  "Engine behind the Charm mods: valuables in your pockets grant powers and wear down with use. Everyone in the lobby needs it.",
     "dependencies":  [
                          "BepInEx-BepInExPack-5.4.2304",
-                         "OsmarBriones-Pockets-1.0.0"
+                         "OsmarBriones-Pockets-1.0.1"
                      ]
 }

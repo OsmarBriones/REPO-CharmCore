@@ -85,13 +85,15 @@ Each charm gets a local `Debug.DebugMode` setting (off by default) in its own co
 |--------|-----|
 | `EnemyDirector.Start` (postfix) | reload config, clear tracked charms, publish host settings |
 | `ValuableObject.Start` (postfix) | add `CharmWear` and refresh the RPC cache |
+| `PhysGrabObjectImpactDetector.BreakRPC` (prefix) | apply quiet wear without the break effects |
+| `PlayerHealth.Hurt` (prefix) | offer each hit to the damage handlers (`OnPlayerHurting`) |
 | `InventorySpot.UpdateUI` (postfix) | attach `CharmSlotView` |
 
 ## Known limits
 
 - The master does not verify who asked for a wear step beyond checking the valuable is pocketed; a modified client could wear its own valuable, which only hurts itself.
 - Charms are looked up by exact prefab name (for example `Valuable Arctic Coffee Cup`), so a game update that renames a prefab needs a mod update.
-- Only the local player's pockets are tracked.
+- Powers are switched on and off for the local player's pockets only; other players' pockets matter only for charges and host effects.
 
 ## Tests
 

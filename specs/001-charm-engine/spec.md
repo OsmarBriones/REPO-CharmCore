@@ -5,8 +5,8 @@ A player stores a small valuable with Pockets. If a Charm mod exists for that va
 **Acceptance**: store a valuable with a registered charm -> effect active; take it out -> effect inactive; level change -> effects cleared.
 
 ### User Story 2 - Charms wear down (Priority: P1)
-Each use of a charm wears down the valuable's dollar value like a hit. At 0% the valuable breaks and the effect ends.
-**Acceptance**: a charm trigger lowers the valuable's value by its wear percent times the global wear multiplier; the valuable breaks at zero.
+Each use of a charm wears down the valuable's dollar value like a hit. Under 15% of its original value the valuable breaks and the effect ends.
+**Acceptance**: a charm trigger lowers the valuable's value by its wear percent times the global wear multiplier; the valuable breaks under 15% of its original value.
 
 ### User Story 3 - Cooldown shown on the slot (Priority: P2)
 A charm with a cooldown shows it on the pocket slot as a darkened fill that empties, plus the seconds left. A cooldown of 0 shows nothing.
