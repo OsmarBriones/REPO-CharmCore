@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-01
 
 ### Added
 - Powers from your pockets: a Charm mod ties a power to a valuable, active while that valuable is stored in a [Pockets](https://thunderstore.io/c/repo/p/OsmarBriones/Pockets/) slot.

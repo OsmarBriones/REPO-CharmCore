@@ -1,6 +1,6 @@
 # CharmCore
 
-The engine behind the Charm mods. A small valuable in your pocket gives you a power, and every use wears the valuable down. CharmCore does nothing on its own: install it together with at least one Charm mod, such as Charm Coffee Cup.
+The engine behind the Charm mods. A small valuable in your pocket gives you a power, and every use wears the valuable down. CharmCore does nothing on its own: install it together with at least one Charm mod. Every Charm mod needs it, so they all appear in the [Dependants](https://thunderstore.io/c/repo/p/OsmarBriones/CharmCore/dependants/) tab of this page.
 
 > **Everyone in the lobby must install this mod, together with Pockets and the Charm mods you play with.** Charms change what your own character can do and show their state on your inventory slots, so friends without them would see empty slots and be unable to use the pockets.
 
@@ -26,7 +26,7 @@ The engine behind the Charm mods. A small valuable in your pocket gives you a po
 ## Installation
 1. Install the latest [BepInEx Pack](https://thunderstore.io/c/repo/p/BepInEx/BepInExPack/).
 2. Install through r2modman / Thunderstore Mod Manager, or place `CharmCore.dll` in your `BepInEx/plugins` folder next to `Pockets.dll`. **All players need it.**
-3. Install the Charm mods you want to play with.
+3. Install the Charm mods you want to play with (find them in the [Dependants](https://thunderstore.io/c/repo/p/OsmarBriones/CharmCore/dependants/) tab).
 4. Launch the game once; the configuration file is created inside `BepInEx/config`.
 
 ## Configuration
